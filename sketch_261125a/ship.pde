@@ -9,17 +9,17 @@ class Ship {
     acceleration = new PVector(0, 0);
   }
 
-  void display(int posx, int posy) {
-    /* position.x = posx;
+  void display(float posx, float posy) {
+     /*position.x = posx;
      position.y = posy; */
     rect(position.x, position.y, 20, 20);
-    println(position);
+    //println(position);
   }
 
 
   void move(boolean up, boolean down, boolean left, boolean right) {
     position.add(velocity);
-    println(velocity);
+   // println(velocity);
     
     if (up == false) {
       acceleration.y = 0;
