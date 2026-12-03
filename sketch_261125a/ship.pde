@@ -6,7 +6,7 @@ class Ship {
   Ship() {
     position = new PVector(200, 500);
     velocity = new PVector (0, 0);
-    acceleration = new PVector(5, 5);
+    acceleration = new PVector(0, 0);
   }
 
   void display(int posx, int posy) {
@@ -20,19 +20,43 @@ class Ship {
   void move(boolean up, boolean down, boolean left, boolean right) {
     position.add(velocity);
     println(velocity);
-    if (up == true) {
-   acceleration.y = -1;
-      velocity.y = (acceleration.y);
-    }
+    
     if (up == false) {
       acceleration.y = 0;
       velocity.y = acceleration.y;
     }
-    if (down == true) {
-      velocity.y = (acceleration.y);
-    }
+ 
     if (down == false) {
       velocity.y = 0;
+      velocity.y = acceleration.y;
+    }
+     if (left == false) {
+      acceleration.x = 0;
+      velocity.x = acceleration.x;
+    }
+ 
+    if (right == false) {
+       acceleration.x = 0;
+      velocity.x = acceleration.x;
+    }
+    
+    if (up == true) {
+   acceleration.y = -1;
+      velocity.y = (acceleration.y);
+    }
+    
+       if (down == true) {
+      acceleration.y = 1;
+      velocity.y = (acceleration.y);
+    }
+    if (left == true) {
+   acceleration.x = -1;
+      velocity.x = (acceleration.x);
+    }
+    
+       if (right == true) {
+      acceleration.x = 1;
+      velocity.x = (acceleration.x);
     }
   }
 }
