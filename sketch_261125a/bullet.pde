@@ -32,6 +32,5 @@ class Bullet {
     position2.add(velocity);
   }
   void checkhit() {
-    
   }
 }

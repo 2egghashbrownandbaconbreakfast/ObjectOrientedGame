@@ -10,7 +10,7 @@ class Ship {
   }
 
   void display(float posx, float posy) {
-     /*position.x = posx;
+    /*position.x = posx;
      position.y = posy; */
     rect(position.x, position.y, 20, 20);
     //println(position);
@@ -19,42 +19,42 @@ class Ship {
 
   void move(boolean up, boolean down, boolean left, boolean right) {
     position.add(velocity);
-   // println(velocity);
-    
+    // println(velocity);
+
     if (up == false) {
       acceleration.y = 0;
       velocity.y = acceleration.y;
     }
- 
+
     if (down == false) {
       velocity.y = 0;
       velocity.y = acceleration.y;
     }
-     if (left == false) {
+    if (left == false) {
       acceleration.x = 0;
       velocity.x = acceleration.x;
     }
- 
+
     if (right == false) {
-       acceleration.x = 0;
+      acceleration.x = 0;
       velocity.x = acceleration.x;
     }
-    
+
     if (up == true) {
-   acceleration.y = -2;
+      acceleration.y = -2;
       velocity.y = (acceleration.y);
     }
-    
-       if (down == true) {
+
+    if (down == true) {
       acceleration.y = 2;
       velocity.y = (acceleration.y);
     }
     if (left == true) {
-   acceleration.x = -2;
+      acceleration.x = -2;
       velocity.x = (acceleration.x);
     }
-    
-       if (right == true) {
+
+    if (right == true) {
       acceleration.x = 2;
       velocity.x = (acceleration.x);
     }
