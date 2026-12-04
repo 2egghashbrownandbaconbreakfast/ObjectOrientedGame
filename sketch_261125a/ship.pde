@@ -41,21 +41,21 @@ class Ship {
     }
     
     if (up == true) {
-   acceleration.y = -1;
+   acceleration.y = -2;
       velocity.y = (acceleration.y);
     }
     
        if (down == true) {
-      acceleration.y = 1;
+      acceleration.y = 2;
       velocity.y = (acceleration.y);
     }
     if (left == true) {
-   acceleration.x = -1;
+   acceleration.x = -2;
       velocity.x = (acceleration.x);
     }
     
        if (right == true) {
-      acceleration.x = 1;
+      acceleration.x = 2;
       velocity.x = (acceleration.x);
     }
   }
