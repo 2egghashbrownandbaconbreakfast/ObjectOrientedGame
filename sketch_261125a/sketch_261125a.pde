@@ -6,6 +6,7 @@ boolean leftkey = false;
 boolean rightkey = false;
 boolean shootbullet = false;
 int bulletreload;
+int bosshealth = 2000;
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 
 void setup() {
@@ -15,7 +16,7 @@ void setup() {
 }
 
 void draw() {
-  //println(shootbullet);
+  println(bosshealth);
   background(25);
   ship.display(200, 500);
   ship.move(upkey, downkey, leftkey, rightkey);
@@ -30,6 +31,7 @@ void draw() {
     println(bullets.size());
     if (volley.position1.y < 20) {
       bullets.remove(0);
+      bosshealth -= 15;
     }
   }
   bulletreload = frameCount%15;
