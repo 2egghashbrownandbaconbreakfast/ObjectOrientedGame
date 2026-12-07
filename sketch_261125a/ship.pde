@@ -3,16 +3,19 @@ class Ship {
   PVector velocity ;
   PVector acceleration;
   PVector lives;
+  PImage shipsprite;
 
   Ship() {
     position = new PVector(200, 500);
     velocity = new PVector (0, 0);
     acceleration = new PVector(0, 0);
     lives = new PVector(3, 0);
+    shipsprite = loadImage("ship(1).png");
   }
 
   void display() {
     rectMode(CENTER);
+    image(shipsprite,position.x,position.y);
     rect(position.x, position.y, 20, 20);
     rectMode(CORNER);
   }

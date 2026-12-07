@@ -10,6 +10,7 @@ boolean leftkey = false;
 boolean rightkey = false;
 //boolean to check whether the player is shooting
 boolean shootbullet = false;
+boolean doattack3 = false;
 //int for bullet fire rate
 int bulletreload;
 //boss health float
@@ -28,11 +29,21 @@ void setup() {
 }
 
 void draw() {
+  println(frameCount%800);
   println(bosshealth);
   background(25);
+  
+  if(frameCount%1600 == 0){
+    doattack3 = true;
+  }
+  if(doattack3 == true){
+    boss.attack3();
+    if(frameCount%800 == 800){
+      doattack3 = false;
+    }
+  }
 boss.healthbar(bosshealth);
   boss.display();
-  boss.attack3();
   ship.lifes();
   ship.display();
   

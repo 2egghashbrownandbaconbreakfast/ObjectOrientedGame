@@ -24,7 +24,7 @@ class Boss {
   void healthbar(float bhealth){
    float healthbarsize = map(bhealth,0,1000,0,400);
    fill(#5CC445);
-    rect(350,75,25,healthbarsize); 
+    rect(350,100,25,healthbarsize); 
     
   }
 
