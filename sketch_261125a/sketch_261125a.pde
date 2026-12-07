@@ -1,6 +1,5 @@
 Ship ship;
 Boss boss;
-Bullet bullet;
 
 boolean upkey = false;
 boolean downkey = false;
@@ -8,23 +7,23 @@ boolean leftkey = false;
 boolean rightkey = false;
 boolean shootbullet = false;
 int bulletreload;
-int bosshealth = 2000;
+int bosshealth = 1000;
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 
 void setup() {
   size(400, 600);
   ship = new Ship();
-  bullet = new Bullet(ship.position.x, ship.position.y);
-  boss = new Boss(200,0,bosshealth);
+  boss = new Boss(200, 0, bosshealth);
 }
 
 void draw() {
   println(bosshealth);
   background(25);
+  boss.display();
   boss.attack3();
-  ship.display(200, 500);
+  ship.display();
   ship.move(upkey, downkey, leftkey, rightkey);
-  //println(upkey);
+
 
   for (int b = 0; b < bullets.size(); b++) {
 

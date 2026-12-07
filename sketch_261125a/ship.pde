@@ -8,13 +8,13 @@ class Ship {
     position = new PVector(200, 500);
     velocity = new PVector (0, 0);
     acceleration = new PVector(0, 0);
-    lives = new PVector(3,0);
+    lives = new PVector(3, 0);
   }
 
-  void display(float posx, float posy) {
-   
+  void display() {
+    rectMode(CENTER);
     rect(position.x, position.y, 20, 20);
-   
+    rectMode(CORNER);
   }
 
 
