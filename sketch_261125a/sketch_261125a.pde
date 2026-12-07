@@ -3,6 +3,7 @@ Ship ship;
 //initialize boss
 Boss boss;
 
+int attackpattern = 1;
 //create booleans for movement
 boolean upkey = false;
 boolean downkey = false;
@@ -29,11 +30,29 @@ void setup() {
 }
 
 void draw() {
-  println(frameCount%800);
-  println(bosshealth);
+  println(ship.iframe);
+  println(ship.itimer);
   background(25);
+  ship.iframes();
 
-
+if(frameCount % 600 == 0){
+  attackpattern++;
+  if(attackpattern >= 4){
+    attackpattern = 1;
+  }
+}
+if(attackpattern == 1){
+  boss.attack1();
+}
+if(attackpattern == 2){
+  boss.attack2();
+}
+if(attackpattern == 3){
+  boss.attack3();
+}
+if(attackpattern == 4){
+  boss.attack4();
+}
 
 
   boss.healthbar(bosshealth);
@@ -51,7 +70,7 @@ void draw() {
 
     volley.display();
     volley.move();
-    println(bullets.size());
+   
     if (volley.position1.y < 20) {
       bullets.remove(0);
       bosshealth -= 15;

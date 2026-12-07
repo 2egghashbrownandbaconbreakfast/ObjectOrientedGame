@@ -44,15 +44,15 @@ class Boss {
         rect(i, 0, size, height);
         if (attacklength >= 500) {
           if ((ship.position.x+10 > i && ship.position.x+10 < i+15) || (ship.position.x-10 > i && ship.position.x-10 < i+15)) {
+            if(ship.iframe == false){
             ship.takedamage();
-
-            fill(#FFF812);
+            }
           }
         }
         attacklength++;
       }
     }
-    if (attacklength >= 800) {
+    if (attacklength >= 600) {
       attacklength = 0;
     }
   }
@@ -67,14 +67,15 @@ class Boss {
         rect(i, 0, size, height);
         if (attacklength >= 500) {
           if ((ship.position.x+10 > i && ship.position.x+10 < i+15) || (ship.position.x-10 > i && ship.position.x-10 < i+15)) {
+           if(ship.iframe == false){
             ship.takedamage();
-            fill(#FFF812);
+            }
           }
         }
         attacklength++;
       }
     }
-    if (attacklength >= 800) {
+    if (attacklength >= 600) {
       attacklength = 0;
     }
   }
@@ -89,15 +90,15 @@ class Boss {
         rect(0, i, width, size);
         if (attacklength >= 500) {
           if ((ship.position.y+10 > i && ship.position.y+10 < i+15) || (ship.position.y-10 > i && ship.position.y-10 < i+15)) {
+            if(ship.iframe == false){
             ship.takedamage();
-
-            fill(#FFF812);
+            }
           }
         }
         attacklength++;
       }
     }
-    if (attacklength >= 800) {
+    if (attacklength >= 600) {
       attacklength = 0;
     }
   }
@@ -112,14 +113,16 @@ class Boss {
         rect(0, i, width, size);
         if (attacklength >= 500) {
           if ((ship.position.y+10 > i && ship.position.y+10 < i+15) || (ship.position.y-10 > i && ship.position.y-10 < i+15)) {
+            if(ship.iframe == false){
             ship.takedamage();
-            fill(#FFF812);
+            }
+           
           }
         }
         attacklength++;
       }
     }
-    if (attacklength >= 800) {
+    if (attacklength >= 600) {
       attacklength = 0;
     }
   }

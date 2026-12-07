@@ -4,6 +4,8 @@ class Ship {
   PVector acceleration;
   PVector lives;
   PImage shipsprite;
+  boolean iframe = false;
+  int itimer;
 
   Ship() {
     position = new PVector(200, 500);
@@ -25,10 +27,20 @@ class Ship {
     rect(position.x, position.y, 20, 20);
     rectMode(CORNER);
   }
+  void iframes() {
+    if (iframe == true) {
+      itimer++;
+      if (itimer == 60) {
+        iframe = false;
+        itimer = 0;
+      }
+    }
+  }
   void takedamage() {
     position.x = 200;
     position.y = 500;
     lives.x--;
+    iframe = true;
   }
 
   void lifes() {
