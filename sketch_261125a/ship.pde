@@ -16,24 +16,36 @@ class Ship {
     rect(position.x, position.y, 20, 20);
     rectMode(CORNER);
   }
-  
-  void lifes(){
-    
-   if(lives.x >= 1){
-     rect(50,550,10,10);
-     if(lives.x >= 2){
-     rect(70,550,10,10);
-       if(lives.x >= 3){
-     rect(90,550,10,10);
-       }
-     }
-   }
+
+  void lifes() {
+
+    if (lives.x >= 1) {
+      rect(50, 550, 10, 10);
+      if (lives.x >= 2) {
+        rect(70, 550, 10, 10);
+        if (lives.x >= 3) {
+          rect(90, 550, 10, 10);
+        }
+      }
+    }
   }
 
 
   void move(boolean up, boolean down, boolean left, boolean right) {
     position.add(velocity);
     // println(velocity);
+    if(position.x+10 > width){
+      position.x = width-11;
+    }
+    if(position.x-10 < 0){
+      position.x = 0+11;
+    }
+    if(position.y+10 > height ){
+      position.y = height-11;
+    }
+    if(position.y-10 < 0){
+      position.y = 0+11;
+    }
 
     if (up == false) {
       acceleration.y = 0;

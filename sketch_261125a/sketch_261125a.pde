@@ -19,9 +19,8 @@ void setup() {
 void draw() {
   println(bosshealth);
   background(25);
-  
+
   boss.die();
-  
   boss.display();
   boss.attack3();
   ship.lifes();
@@ -46,6 +45,19 @@ void draw() {
   if (shootbullet == true) {
     if (bulletreload == 1) {
       bullets.add(new Bullet(ship.position.x, ship.position.y));
+    }
+  }
+
+  if (bosshealth <= 0) {
+    fill(0);
+    rect(0, 0, width, height);
+
+    if (keyPressed) {
+      if (key == 'r' || key == 'R')
+        bosshealth = 1000;
+      ship.lives.x = 3;
+      ship.position.x = 200;
+      ship.position.y = 500;
     }
   }
 }
