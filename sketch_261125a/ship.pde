@@ -16,6 +16,19 @@ class Ship {
     rect(position.x, position.y, 20, 20);
     rectMode(CORNER);
   }
+  
+  void lifes(){
+    
+   if(lives.x >= 1){
+     rect(50,550,10,10);
+     if(lives.x >= 2){
+     rect(70,550,10,10);
+       if(lives.x >= 3){
+     rect(90,550,10,10);
+       }
+     }
+   }
+  }
 
 
   void move(boolean up, boolean down, boolean left, boolean right) {

@@ -19,8 +19,12 @@ void setup() {
 void draw() {
   println(bosshealth);
   background(25);
+  
+  boss.die();
+  
   boss.display();
   boss.attack3();
+  ship.lifes();
   ship.display();
   ship.move(upkey, downkey, leftkey, rightkey);
 
