@@ -1,5 +1,7 @@
 Ship ship;
+Boss boss;
 Bullet bullet;
+
 boolean upkey = false;
 boolean downkey = false;
 boolean leftkey = false;
@@ -13,11 +15,13 @@ void setup() {
   size(400, 600);
   ship = new Ship();
   bullet = new Bullet(ship.position.x, ship.position.y);
+  boss = new Boss(200,0,bosshealth);
 }
 
 void draw() {
   println(bosshealth);
   background(25);
+  boss.attack3();
   ship.display(200, 500);
   ship.move(upkey, downkey, leftkey, rightkey);
   //println(upkey);

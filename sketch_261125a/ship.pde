@@ -2,18 +2,19 @@ class Ship {
   PVector position;
   PVector velocity ;
   PVector acceleration;
+  PVector lives;
 
   Ship() {
     position = new PVector(200, 500);
     velocity = new PVector (0, 0);
     acceleration = new PVector(0, 0);
+    lives = new PVector(3,0);
   }
 
   void display(float posx, float posy) {
-    /*position.x = posx;
-     position.y = posy; */
+   
     rect(position.x, position.y, 20, 20);
-    //println(position);
+   
   }
 
 

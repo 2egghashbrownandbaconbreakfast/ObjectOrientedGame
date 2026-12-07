@@ -13,10 +13,7 @@ class Bullet {
   }
 
   void display() {
-    /*position1.x = posx-5;
-     position1.y = posy+5;
-     position2.x += posx+5;
-     position2.y = posy+5;*/
+
     noStroke();
     fill(#246AE0);
     ellipse(position1.x, position1.y, size.x, size.y);
