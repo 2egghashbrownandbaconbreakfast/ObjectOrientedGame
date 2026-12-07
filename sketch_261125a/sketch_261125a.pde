@@ -33,15 +33,9 @@ void draw() {
   println(bosshealth);
   background(25);
 
-  if (frameCount%1600 == 0) {
-    doattack3 = true;
-  }
-  if (doattack3 == true) {
-    boss.attack3();
-    if (frameCount%800 == 800) {
-      doattack3 = false;
-    }
-  }
+
+
+
   boss.healthbar(bosshealth);
   boss.display();
   ship.lifes();
