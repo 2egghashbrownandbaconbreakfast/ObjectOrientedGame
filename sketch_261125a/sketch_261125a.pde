@@ -1,25 +1,36 @@
+//initialize ship
 Ship ship;
+//initialize boss
 Boss boss;
 
+//create booleans for movement
 boolean upkey = false;
 boolean downkey = false;
 boolean leftkey = false;
 boolean rightkey = false;
+//boolean to check whether the player is shooting
 boolean shootbullet = false;
+//int for bullet fire rate
 int bulletreload;
-int bosshealth = 1000;
+//boss health float
+float bosshealth = 1000;
+//arraylist to spawn bullet objects when shooting
 ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 
+
 void setup() {
+  //canvas size
   size(400, 600);
+  //constructor for ship object
   ship = new Ship();
+  //constructor for boss object
   boss = new Boss(200, 0, bosshealth);
 }
 
 void draw() {
   println(bosshealth);
   background(25);
-
+boss.healthbar(bosshealth);
   boss.display();
   boss.attack3();
   ship.lifes();

@@ -1,11 +1,11 @@
 class Boss {
   PVector bposition;
-  int health;
+  float health;
   int size = 16;
   int ypos = 40;
   int attacklength = 0;
   int xpos = 0;
-  Boss(float xpos, float ypos, int temphealth) {
+  Boss(float xpos, float ypos, float temphealth) {
     health = temphealth;
     bposition = new PVector(xpos, ypos);
   }
@@ -19,6 +19,13 @@ class Boss {
       rect(0, 0, width, height);
       text("YOU WIN! press R to restart", 200, 300);
     }
+  }
+  
+  void healthbar(float bhealth){
+   float healthbarsize = map(bhealth,0,1000,0,400);
+   fill(#5CC445);
+    rect(350,75,25,healthbarsize); 
+    
   }
 
 
