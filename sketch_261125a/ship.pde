@@ -16,6 +16,11 @@ class Ship {
     rect(position.x, position.y, 20, 20);
     rectMode(CORNER);
   }
+  void takedamage(){
+    position.x = 200;
+    position.y = 500;
+    lives.x--;
+  }
 
   void lifes() {
 

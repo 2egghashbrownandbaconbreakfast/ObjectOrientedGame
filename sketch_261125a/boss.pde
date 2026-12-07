@@ -14,7 +14,7 @@ class Boss {
   }
 
   void die() {
-    if (health >= 0) {
+    if (health <= 0) {
       fill(0);
       rect(0, 0, width, height);
       text("YOU WIN! press R to restart", 200, 300);
@@ -24,11 +24,23 @@ class Boss {
 
   void attack3() {
     int size = 15;
-    for (int i = 0; i <width; i += 50) {
-      stroke(#D80000);
-      strokeWeight(3);
-      fill(#D80000, 100);
-      rect(i, 0, size, height);
+    if (attacklength <= 800) {
+      for (int i = 0; i <width; i += 50) {
+        stroke(#D80000);
+        strokeWeight(3);
+        fill(#D80000, 100);
+        rect(i, 0, size, height);
+        if (attacklength == 700) {
+          if ((ship.position.x+10 > i && ship.position.x+10 < i+15) || (ship.position.x-10 > i && ship.position.x-10 < i+15)) {
+            ship.takedamage();
+            fill(#D80000);
+          }
+        }
+        attacklength++;
+      }
+    }
+    if (attacklength >= 800) {
+      attacklength = 0;
     }
   }
 }
