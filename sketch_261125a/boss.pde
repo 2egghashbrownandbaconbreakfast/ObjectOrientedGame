@@ -23,7 +23,7 @@ class Boss {
     if (health <= 0) {
       fill(0);
       rect(0, 0, width, height);
-      text("YOU WIN! press R to restart", 200, 300);
+    
     }
   }
   
