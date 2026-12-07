@@ -45,7 +45,7 @@ void draw() {
 boss.healthbar(bosshealth);
   boss.display();
   ship.lifes();
-  ship.display();
+  
   
   boss.die();
   ship.move(upkey, downkey, leftkey, rightkey);
@@ -70,7 +70,7 @@ boss.healthbar(bosshealth);
       bullets.add(new Bullet(ship.position.x, ship.position.y));
     }
   }
-
+ship.display();
   if (bosshealth <= 0) {
     fill(0);
     rect(0, 0, width, height);

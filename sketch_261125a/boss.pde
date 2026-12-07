@@ -1,4 +1,5 @@
 class Boss {
+  PImage bosssprite;
   PVector bposition;
   float health;
   int size = 16;
@@ -8,9 +9,14 @@ class Boss {
   Boss(float xpos, float ypos, float temphealth) {
     health = temphealth;
     bposition = new PVector(xpos, ypos);
+    bosssprite = loadImage("boss (1).png");
   }
   void display() {
-    rect(0, 0, width, 40);
+    imageMode(CORNER);
+    pushMatrix();
+    scale(0.3470,0.3470);
+    image(bosssprite,0,0);
+    popMatrix();
   }
 
   void die() {
@@ -24,7 +30,8 @@ class Boss {
   void healthbar(float bhealth){
    float healthbarsize = map(bhealth,0,1000,0,400);
    fill(#5CC445);
-    rect(350,100,25,healthbarsize); 
+   noStroke();
+    rect(350,175,25,healthbarsize); 
     
   }
 
@@ -33,14 +40,14 @@ class Boss {
     int size = 15;
     if (attacklength <= 800) {
       for (int i = 0; i <width; i += 50) {
-        stroke(#D80000);
+        stroke(#FFF812);
         strokeWeight(3);
-        fill(#D80000, 100);
+        fill(#FFF812, 100);
         rect(i, 0, size, height);
         if (attacklength == 700) {
           if ((ship.position.x+10 > i && ship.position.x+10 < i+15) || (ship.position.x-10 > i && ship.position.x-10 < i+15)) {
             ship.takedamage();
-            fill(#D80000);
+            fill(#FFF812);
           }
         }
         attacklength++;

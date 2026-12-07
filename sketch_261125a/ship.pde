@@ -10,16 +10,22 @@ class Ship {
     velocity = new PVector (0, 0);
     acceleration = new PVector(0, 0);
     lives = new PVector(3, 0);
-    shipsprite = loadImage("ship(1).png");
+    imageMode(CENTER);
+    shipsprite = loadImage("ship (1).png");
   }
 
   void display() {
     rectMode(CENTER);
-    image(shipsprite,position.x,position.y);
+    pushMatrix();
+    scale(0.333, 0.333);
+    image(shipsprite, (position.x* 3)-110, (position.y * 3)-90);
+    popMatrix();
+    fill(#5CC445, 50);
+    stroke(255);
     rect(position.x, position.y, 20, 20);
     rectMode(CORNER);
   }
-  void takedamage(){
+  void takedamage() {
     position.x = 200;
     position.y = 500;
     lives.x--;
@@ -28,11 +34,21 @@ class Ship {
   void lifes() {
 
     if (lives.x >= 1) {
-      rect(50, 550, 10, 10);
+      pushMatrix();
+      scale(0.15, 0.15);
+      image(shipsprite, (0* 6.6)+12, (550 * 6.6)+30);
+      popMatrix();
+
       if (lives.x >= 2) {
-        rect(70, 550, 10, 10);
+        pushMatrix();
+        scale(0.15, 0.15);
+        image(shipsprite, (25* 6.6)+12, (550 * 6.6)+30);
+        popMatrix();
         if (lives.x >= 3) {
-          rect(90, 550, 10, 10);
+          pushMatrix();
+          scale(0.15, 0.15);
+          image(shipsprite, (50* 6.6)+12, (550 * 6.6)+30);
+          popMatrix();
         }
       }
     }
@@ -42,16 +58,16 @@ class Ship {
   void move(boolean up, boolean down, boolean left, boolean right) {
     position.add(velocity);
     // println(velocity);
-    if(position.x+10 > width){
+    if (position.x+10 > width) {
       position.x = width-11;
     }
-    if(position.x-10 < 0){
+    if (position.x-10 < 0) {
       position.x = 0+11;
     }
-    if(position.y+10 > height ){
+    if (position.y+10 > height ) {
       position.y = height-11;
     }
-    if(position.y-10 < 0){
+    if (position.y-10 < 0) {
       position.y = 0+11;
     }
 
