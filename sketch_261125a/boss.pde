@@ -56,9 +56,16 @@ class Boss {
     if (attacklength <= 600) {
       //for loop to create laser attacks across the screen
       for (int i = 0; i <width; i += 50) {
+        //attack not filled in when hitbos is innactive
+        if(attacklength <= 500){
+        fill(#FFF812, 100);
+        }
+        //attack flashes solid color when attack is active
+        if(attacklength >= 500){
+        fill(#FFF812);
+        }
         stroke(#FFF812);
         strokeWeight(3);
-        fill(#FFF812, 100);
         //rectangles at i position, size of attack size and across the height of screen
         rect(i, 0, size, height);
         //attack is only active for 100 frames at the end of its life, giving time to react
@@ -89,7 +96,14 @@ class Boss {
       for (int i = 25; i <width; i += 50) {
         stroke(#FFF812);
         strokeWeight(3);
+        //attack not filled in when hitbos is innactive
+        if(attacklength <= 500){
         fill(#FFF812, 100);
+        }
+        //attack flashes solid color when attack is active
+        if(attacklength >= 500){
+        fill(#FFF812);
+        }
         //rectangles at i position, size of attack size and across the height of screen
         rect(i, 0, size, height);
           //attack is only active for 100 frames at the end of its life, giving time to react
@@ -119,7 +133,14 @@ class Boss {
       for (int i = 0; i <height; i += 50) {
         stroke(#FFF812);
         strokeWeight(3);
+        //attack not filled in when hitbos is innactive
+        if(attacklength <= 500){
         fill(#FFF812, 100);
+        }
+        //attack flashes solid color when attack is active
+        if(attacklength >= 500){
+        fill(#FFF812);
+        }
         //rectangles at i position, size of attack size and across the width of screen
         rect(0, i, width, size);
           //attack is only active for 100 frames at the end of its life, giving time to react
@@ -149,7 +170,14 @@ class Boss {
       for (int i = 25; i <height; i += 50) {
         stroke(#FFF812);
         strokeWeight(3);
+        //attack not filled in when hitbos is innactive
+        if(attacklength <= 500){
         fill(#FFF812, 100);
+        }
+        //attack flashes solid color when attack is active
+        if(attacklength >= 500){
+        fill(#FFF812);
+        }
         //rectangles at i position, size of attack size and across the width of screen
         rect(0, i, width, size);
           //attack is only active for 100 frames at the end of its life, giving time to react

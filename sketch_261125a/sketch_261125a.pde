@@ -36,7 +36,7 @@ void draw() {
  //run method to have 60 frames of invinicibility when taking damaga
   ship.iframes();
 //change attack every 600 frames
-  if (frameCount % 600 == 0) {
+ if (frameCount % 600 == 1) {
     attackpattern++;
     //reset attack pattern back to begginning when complete
     if (attackpattern >= 5) {
